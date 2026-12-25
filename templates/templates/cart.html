@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلة المشتريات | Orderk</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            color: #202536;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h1 { color: #facc15; margin: 0; }
+
+        a { color: #2563eb; text-decoration: none; }
+
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .cart-item {
+            background: white;
+            padding: 18px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .cart-item h3 { margin-top: 0; }
+
+        .total {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        button {
+            border: 0;
+            border-radius: 8px;
+            padding: 11px 18px;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .remove { background: #dc2626; }
+
+        .checkout {
+            background: #16a34a;
+            width: 100%;
+            margin-top: 15px;
+            font-size: 18px;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Orderk 🛒</h1>
+    <a href="/" style="color:white">العودة للمتجر</a>
+</header>
+
+<main>
+    <h2>سلة المشتريات</h2>
+
+    {% if cart_items %}
+        {% for item in cart_items %}
+        <div class="cart-item">
+            <h3>{{ item.product.name }}</h3>
+
+            <p>السعر: {{ item.product.price }} جنيه</p>
+            <p>الكمية: {{ item.quantity }}</p>
+            <p>
+                الإجمالي:
+                {{ item.product.price * item.quantity }} جنيه
+            </p>
+
+            <form action="{{ url_for('remove_from_cart', product_id=item.product.id) }}"
+                  method="POST">
+                <button class="remove" type="submit">
+                    حذف من السلة
+                </button>
+            </form>
+        </div>
+        {% endfor %}
+
+        <div class="total">
+            الإجمالي الكلي: {{ total }} جنيه
+        </div>
+
+        <a href="{{ url_for('checkout') }}">
+            <button class="checkout" type="button">
+                إتمام الطلب
+            </button>
+        </a>
+
+    {% else %}
+        <div class="empty">
+            <h3>سلة المشتريات فارغة حالياً</h3>
+            <p>ابدأ بإضافة المنتجات التي تريد شراءها.</p>
+            <a href="/">تصفح المنتجات</a>
+        </div>
+    {% endif %}
+</main>
+
+</body>
+</html>
