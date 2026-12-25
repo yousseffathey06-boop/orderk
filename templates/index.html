@@ -1,14 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Orderk | أوردرِك</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -28,10 +27,7 @@
             gap: 15px;
         }
 
-        header h1 {
-            margin: 0;
-            color: #facc15;
-        }
+        header h1 { margin: 0; color: #facc15; }
 
         nav {
             display: flex;
@@ -45,18 +41,35 @@
         }
 
         .hero {
-            padding: 45px 6%;
-            text-align: center;
             background: #dbeafe;
+            padding: 40px 6%;
+            text-align: center;
         }
 
-        .hero h2 {
-            font-size: 30px;
-            margin-bottom: 10px;
+        .container { padding: 30px 6%; }
+
+        .search {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
         }
 
-        .container {
-            padding: 30px 6%;
+        .search input, .search select {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: 0;
+            border-radius: 8px;
+            padding: 12px 18px;
+            cursor: pointer;
         }
 
         .products {
@@ -80,29 +93,26 @@
             border-radius: 8px;
         }
 
-        .product h3 {
-            font-size: 18px;
-        }
-
         .price {
             color: #16a34a;
-            font-weight: bold;
             font-size: 20px;
+            font-weight: bold;
         }
 
-        button {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 8px;
-            background: #2563eb;
-            color: white;
-            font-size: 16px;
-            cursor: pointer;
+        .details {
+            display: block;
+            margin: 12px 0;
+            color: #2563eb;
+            text-decoration: none;
         }
 
-        button:hover {
-            background: #1d4ed8;
+        .add-button { width: 100%; }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
         }
 
         footer {
@@ -110,7 +120,6 @@
             padding: 20px;
             background: #172554;
             color: white;
-            margin-top: 30px;
         }
     </style>
 </head>
@@ -118,23 +127,63 @@
 <body>
 
 <header>
-    <h1>Orderk</h1>
+    <h1>Orderk 🛒</h1>
 
     <nav>
-        <a href="/">الرئيسية</a>
-        <a href="/cart">سلة المشتريات</a>
-        <a href="/my-orders">طلباتي</a>
-        <a href="/login">تسجيل الدخول</a>
+        <a href="{{ url_for('index') }}">الرئيسية</a>
+        <a href="{{ url_for('cart') }}">السلة ({{ cart_count }})</a>
+
+        {% if logged_user %}
+            <a href="{{ url_for('my_orders') }}">طلباتي</a>
+            <a href="{{ url_for('logout') }}">خروج</a>
+
+            {% if logged_user.role == 'admin' %}
+                <a href="{{ url_for('admin') }}">لوحة الإدارة</a>
+            {% endif %}
+
+            {% if logged_user.role in ['seller', 'admin'] %}
+                <a href="{{ url_for('seller') }}">لوحة البائع</a>
+            {% endif %}
+        {% else %}
+            <a href="{{ url_for('login') }}">تسجيل الدخول</a>
+            <a href="{{ url_for('register') }}">إنشاء حساب</a>
+        {% endif %}
     </nav>
 </header>
 
 <section class="hero">
-    <h2>أهلاً بيك في Orderk 🛒</h2>
+    <h2>أهلاً بيك في Orderk ❤️</h2>
     <p>اكتشف المنتجات والأقسام المختلفة في جميع أنحاء مصر</p>
 </section>
 
 <main class="container">
-    <h2>منتجات المتجر</h2>
+
+    <h2>اكتشف المنتجات</h2>
+
+    <form class="search" method="GET" action="{{ url_for('index') }}">
+
+        <input
+            type="search"
+            name="q"
+            value="{{ q }}"
+            placeholder="ابحث عن منتج..."
+        >
+
+        <select name="category">
+            <option value="">كل الأقسام</option>
+
+            {% for category in categories %}
+            <option value="{{ category }}"
+                {% if selected_category == category %}selected{% endif %}>
+                {{ category }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">بحث</button>
+    </form>
+
+    <p>عدد المنتجات: {{ products|length }}</p>
 
     {% if products %}
     <div class="products">
@@ -143,11 +192,15 @@
         <article class="product">
 
             {% if product.image %}
-                <img src="{{ url_for('static', filename=product.image) }}"
-                     alt="{{ product.name }}">
+                <img
+                    src="{{ url_for('static', filename=product.image) }}"
+                    alt="{{ product.name }}"
+                >
             {% else %}
-                <img src="https://placehold.co/300x200?text=Orderk"
-                     alt="Product">
+                <img
+                    src="https://placehold.co/300x200?text=Orderk"
+                    alt="Orderk"
+                >
             {% endif %}
 
             <h3>{{ product.name }}</h3>
@@ -158,14 +211,17 @@
 
             <p>المتاح: {{ product.stock }}</p>
 
-            <a href="{{ url_for('product', product_id=product.id) }}">
+            <a class="details"
+               href="{{ url_for('product_detail', product_id=product.id) }}">
                 تفاصيل المنتج
             </a>
 
             {% if product.stock > 0 %}
-            <form action="{{ url_for('add_to_cart', product_id=product.id) }}"
-                  method="POST">
-                <button type="submit">أضف إلى السلة 🛒</button>
+            <form method="POST"
+                  action="{{ url_for('add_to_cart', product_id=product.id) }}">
+                <button class="add-button" type="submit">
+                    أضف إلى السلة 🛒
+                </button>
             </form>
             {% else %}
                 <p>غير متوفر حالياً</p>
@@ -175,10 +231,13 @@
         {% endfor %}
 
     </div>
-
     {% else %}
-        <p>لا توجد منتجات حالياً.</p>
+        <div class="empty">
+            <h3>لا توجد منتجات حالياً</h3>
+            <p>جرّب البحث بكلمة أخرى أو اختر قسماً مختلفاً.</p>
+        </div>
     {% endif %}
+
 </main>
 
 <footer>
