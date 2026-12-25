@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>لوحة البائع | Orderk</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            color: #202536;
+        }
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px #0000000c;
+        }
+        h1 { margin-top: 0; }
+        label { display: block; margin: 15px 0 7px; }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            font-size: 15px;
+        }
+        textarea { min-height: 100px; resize: vertical; }
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            border: 0;
+            border-radius: 9px;
+            background: #202536;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        a { display: inline-block; margin-top: 18px; color: #2457d6; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🏪 لوحة البائع</h1>
+    <p>أضف منتجك الجديد إلى متجر Orderk.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('seller_add') }}">
+        <label>اسم المنتج</label>
+        <input type="text" name="name" required>
+
+        <label>القسم</label>
+        <select name="category" required>
+            <option value="">اختر القسم</option>
+            <option value="electronics">إلكترونيات</option>
+            <option value="clothes">ملابس</option>
+            <option value="home">المنزل</option>
+            <option value="beauty">الجمال</option>
+            <option value="daily">مستلزمات يومية</option>
+            <option value="other">أخرى</option>
+        </select>
+
+        <label>وصف المنتج</label>
+        <textarea name="description"></textarea>
+
+        <label>السعر بالجنيه</label>
+        <input type="number" name="price" min="0.01" step="0.01" required>
+
+        <label>اسم ملف الصورة</label>
+        <input type="text" name="image" placeholder="images/product.jpg">
+
+        <label>الكمية المتاحة</label>
+        <input type="number" name="stock" min="0" value="1" required>
+
+        <button type="submit">إضافة المنتج</button>
+    </form>
+
+    <a href="{{ url_for('index') }}">العودة إلى المتجر</a>
+</div>
+
+</body>
+</html>
