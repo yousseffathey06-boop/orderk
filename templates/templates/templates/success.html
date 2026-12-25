@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تم تأكيد الطلب | Orderk</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0fdf4;
+            color: #202536;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .success-card {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            padding: 35px 25px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 5px 25px #00000012;
+        }
+
+        .check {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: #dcfce7;
+            color: #16a34a;
+            font-size: 55px;
+            line-height: 85px;
+            margin: 0 auto 20px;
+        }
+
+        h1 { color: #16a34a; }
+
+        .order-number {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 19px;
+        }
+
+        .home-button {
+            display: block;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .orders-link {
+            display: block;
+            color: #2563eb;
+            margin-top: 18px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="success-card">
+
+    <div class="check">✓</div>
+
+    <h1>تم استلام طلبك بنجاح!</h1>
+
+    <p>
+        شكراً لاختيارك Orderk ❤️
+        تم تسجيل طلبك، وسنعمل على مراجعته وتجهيزه.
+    </p>
+
+    <div class="order-number">
+        رقم الطلب:
+        <strong>#{{ order.id }}</strong>
+    </div>
+
+    <p>احتفظ برقم الطلب لمتابعته لاحقاً.</p>
+
+    <a class="home-button" href="{{ url_for('index') }}">
+        العودة إلى المتجر
+    </a>
+
+    <a class="orders-link" href="{{ url_for('my_orders') }}">
+        عرض طلباتي
+    </a>
+
+</div>
+
+</body>
+</html>
