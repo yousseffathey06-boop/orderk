@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلباتي | Orderk</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            color: #202536;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 { margin: 0; color: #facc15; }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .order {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .order h3 { margin-top: 0; }
+
+        .status {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .total {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .shop-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Orderk 🛒</h1>
+    <a href="/">العودة للمتجر</a>
+</header>
+
+<main>
+    <h2>طلباتي 📦</h2>
+    <p>تابع جميع طلباتك وحالة كل طلب.</p>
+
+    {% if orders %}
+        {% for order in orders %}
+        <div class="order">
+
+            <h3>طلب رقم #{{ order.id }}</h3>
+
+            <p>
+                <strong>تاريخ الطلب:</strong>
+                {{ order.created_at if order.created_at else 'غير محدد' }}
+            </p>
+
+            <p>
+                <strong>الاسم:</strong>
+                {{ order.customer_name }}
+            </p>
+
+            <p>
+                <strong>المحافظة:</strong>
+                {{ order.governorate }}
+            </p>
+
+            <p>
+                <strong>العنوان:</strong>
+                {{ order.address }}
+            </p>
+
+            <p class="total">
+                إجمالي الطلب: {{ order.total }} جنيه
+            </p>
+
+            <p>
+                <strong>حالة الطلب:</strong>
+                <span class="status">
+                    {{ order.status }}
+                </span>
+            </p>
+
+            <p>
+                <strong>المنتجات:</strong><br>
+                {{ order.items_text }}
+            </p>
+
+        </div>
+        {% endfor %}
+
+    {% else %}
+        <div class="empty">
+            <h3>لا توجد طلبات حتى الآن</h3>
+            <p>عندما تطلب أي منتج، سيظهر هنا.</p>
+            <a class="shop-button" href="/">تصفح المنتجات</a>
+        </div>
+    {% endif %}
+
+</main>
+
+</body>
+</html>
