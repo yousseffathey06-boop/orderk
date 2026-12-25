@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ product.name }} | Orderk</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+            color: #202536;
+            padding: 20px;
+        }
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .image {
+            flex: 1 1 280px;
+            min-width: 0;
+        }
+        .image img {
+            width: 100%;
+            max-height: 380px;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+        .details { flex: 1 1 280px; }
+        h1 { margin-top: 5px; }
+        .price {
+            color: #159447;
+            font-size: 26px;
+            font-weight: bold;
+        }
+        .description {
+            line-height: 1.9;
+            color: #666;
+        }
+        .button {
+            display: inline-block;
+            border: 0;
+            border-radius: 9px;
+            padding: 13px 20px;
+            background: #202536;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .back { display: block; margin-top: 20px; color: #2457d6; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="image">
+        {% if product.image %}
+            <img src="{{ url_for('static', filename=product.image) }}"
+                 alt="{{ product.name }}">
+        {% else %}
+            <p>لا توجد صورة للمنتج</p>
+        {% endif %}
+    </div>
+
+    <div class="details">
+        <h1>{{ product.name }}</h1>
+        <p class="price">{{ "%.2f"|format(product.price) }} جنيه</p>
+
+        <p class="description">
+            {{ product.description or "منتج متاح للطلب من متجر Orderk." }}
+        </p>
+
+        <p>المتوفر: {{ product.stock }}</p>
+
+        {% if product.stock > 0 %}
+            <form method="POST"
+                  action="{{ url_for('add_to_cart', product_id=product.id) }}">
+                <button class="button" type="submit">🛒 أضف إلى السلة</button>
+            </form>
+        {% else %}
+            <p>هذا المنتج غير متوفر حاليًا.</p>
+        {% endif %}
+
+        <a class="back" href="{{ url_for('index') }}">العودة إلى المتجر</a>
+    </div>
+</div>
+
+</body>
+</html>
