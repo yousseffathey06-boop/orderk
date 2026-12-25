@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة | Orderk</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #202536;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        header h1 { margin: 0; color: #facc15; }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .order {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        .order h3 {
+            color: #1d4ed8;
+            margin-top: 0;
+        }
+
+        .total {
+            color: #16a34a;
+            font-weight: bold;
+            font-size: 19px;
+        }
+
+        select {
+            width: 100%;
+            max-width: 300px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 15px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: 0;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover { background: #1d4ed8; }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Orderk | لوحة الإدارة</h1>
+    <a href="/">العودة إلى المتجر</a>
+</header>
+
+<main>
+    <h2>إدارة طلبات العملاء 📦</h2>
+    <p>راجع الطلبات وحدّث حالة كل طلب من هنا.</p>
+
+    {% if orders %}
+
+        {% for order in orders %}
+        <section class="order">
+
+            <h3>طلب رقم #{{ order.id }}</h3>
+
+            <p><strong>اسم العميل:</strong> {{ order.customer_name }}</p>
+
+            <p><strong>رقم الهاتف:</strong> {{ order.phone }}</p>
+
+            <p><strong>المحافظة:</strong> {{ order.governorate }}</p>
+
+            <p><strong>العنوان:</strong> {{ order.address }}</p>
+
+            <p class="total">
+                إجمالي الطلب: {{ order.total }} جنيه
+            </p>
+
+            <p><strong>المنتجات:</strong></p>
+            <p>{{ order.items_text }}</p>
+
+            <p>
+                <strong>الحالة الحالية:</strong>
+                <span class="status">{{ order.status }}</span>
+            </p>
+
+            <form method="POST"
+                  action="/admin/order/{{ order.id }}">
+
+                <label for="status-{{ order.id }}">
+                    تحديث حالة الطلب:
+                </label>
+
+                <br>
+
+                <select name="status"
+                        id="status-{{ order.id }}"
+                        required>
+
+                    <option value="جديد"
+                        {% if order.status == 'جديد' %}selected{% endif %}>
+                        جديد
+                    </option>
+
+                    <option value="قيد التجهيز"
+                        {% if order.status == 'قيد التجهيز' %}selected{% endif %}>
+                        قيد التجهيز
+                    </option>
+
+                    <option value="تم الشحن"
+                        {% if order.status == 'تم الشحن' %}selected{% endif %}>
+                        تم الشحن
+                    </option>
+
+                    <option value="تم التسليم"
+                        {% if order.status == 'تم التسليم' %}selected{% endif %}>
+                        تم التسليم
+                    </option>
+
+                    <option value="ملغي"
+                        {% if order.status == 'ملغي' %}selected{% endif %}>
+                        ملغي
+                    </option>
+
+                </select>
+
+                <br>
+
+                <button type="submit">حفظ حالة الطلب</button>
+
+            </form>
+
+        </section>
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>لا توجد طلبات حتى الآن</h3>
+            <p>ستظهر طلبات العملاء هنا بمجرد تسجيلها.</p>
+        </div>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>
