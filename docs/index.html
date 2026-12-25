@@ -1,12 +1,107 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Orderk - Online Shopping</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orderk | أوردرِك</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#202536}
+header{background:#172554;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:29px;font-weight:bold;color:#fbbf24}
+header p{margin:5px 0}
+.hero{padding:45px 6%;background:linear-gradient(120deg,#1e3a8a,#2563eb);color:white}
+.hero h1{font-size:34px;margin:0 0 12px}
+.hero p{line-height:1.8}
+.search{width:100%;max-width:600px;padding:15px;border:0;border-radius:10px;font-size:16px}
+main{padding:30px 6%}
+h2{margin-bottom:20px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.categories button{border:0;background:white;padding:12px 18px;border-radius:9px;cursor:pointer}
+.categories button.active,.categories button:hover{background:#2563eb;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.card{background:white;border-radius:14px;padding:25px 15px;text-align:center;box-shadow:0 3px 15px #0000000b}
+.emoji{font-size:48px}
+.card h3{margin:12px 0}
+.card p{color:#64748b;font-size:14px}
+.empty{background:white;padding:35px;text-align:center;border-radius:12px;grid-column:1/-1}
+footer{background:#172554;color:white;text-align:center;padding:25px;margin-top:40px}
+</style>
 </head>
 <body>
-  <h1>Welcome to Orderk</h1>
-  <p>Your shopping destination in Egypt.</p>
+<header>
+  <div class="logo">Orderk</div>
+  <div>أوردرِك | تسوق من مكان واحد</div>
+</header>
+
+<section class="hero">
+  <h1>كل اللي محتاجه في مكان واحد</h1>
+  <p>اكتشف المنتجات والأقسام المختلفة في جميع أنحاء مصر.</p>
+  <input class="search" id="search" placeholder="ابحث عن منتج..." />
+</section>
+
+<main>
+  <h2>أقسام المتجر</h2>
+  <div class="categories" id="categories">
+    <button class="active" data-category="all">الكل</button>
+    <button data-category="electronics">إلكترونيات</button>
+    <button data-category="fashion">ملابس وأزياء</button>
+    <button data-category="home">المنزل</button>
+    <button data-category="beauty">الجمال</button>
+    <button data-category="food">الأغذية</button>
+  </div>
+
+  <h2>منتجات Orderk</h2>
+  <div class="grid" id="products">
+    <div class="empty">
+      <h3>مرحبًا بك في Orderk</h3>
+      <p>سيتم عرض المنتجات هنا بعد إضافة بياناتها وأسعارها ومصادرها.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <h2>Orderk</h2>
+  <p>تسوق أسهل في جميع أنحاء مصر</p>
+</footer>
+
+<script>
+const products = [];
+const search = document.getElementById("search");
+const container = document.getElementById("products");
+let selected = "all";
+
+function render(){
+  const q = search.value.trim().toLowerCase();
+  const filtered = products.filter(p =>
+    (selected === "all" || p.category === selected) &&
+    p.name.toLowerCase().includes(q)
+  );
+
+  container.innerHTML = filtered.length
+    ? filtered.map(p => `
+      <article class="card">
+        <div class="emoji">${p.icon || "🛍️"}</div>
+        <h3>${p.name}</h3>
+        <p>${p.store || "المتجر غير محدد"}</p>
+        <strong>${p.price ? p.price + " جنيه" : "السعر غير محدد"}</strong>
+      </article>
+    `).join("")
+    : `<div class="empty">لا توجد منتجات حاليًا في هذا القسم.</div>`;
+}
+
+search.addEventListener("input",render);
+document.querySelectorAll(".categories button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelector(".categories .active").classList.remove("active");
+    btn.classList.add("active");
+    selected=btn.dataset.category;
+    render();
+  });
+});
+render();
+</script>
 </body>
 </html>
+
