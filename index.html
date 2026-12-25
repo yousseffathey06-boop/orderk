@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101c3c">
 <title>Orderk | أوردرِك</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f4f6fb;color:#172033}
@@ -30,24 +32,43 @@ main{padding:32px 5%;max-width:1600px;margin:auto}
 .store{color:#64748b;font-size:13px;margin-bottom:10px}
 .price{color:#1d4ed8;font-size:20px;font-weight:bold;margin-bottom:10px}
 .availability{font-size:13px;margin-bottom:13px}
-.available{color:#15803d}.unavailable{color:#dc2626}
+.available{color:#15803d}
+.unavailable{color:#dc2626}
 .product-link{display:block;text-align:center;background:#2563eb;color:#fff;padding:11px;border-radius:9px;text-decoration:none;font-size:14px}
 .product-link:hover{background:#1d4ed8}
 .empty{background:#fff;padding:35px;text-align:center;border-radius:12px;grid-column:1/-1}
 footer{background:#101c3c;color:#fff;text-align:center;padding:28px 15px;margin-top:40px}
 footer .logo{margin-bottom:10px}
-@media(max-width:600px){.hero h1{font-size:25px}main{padding:24px 4%}.products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-card{padding:10px}.product-image{height:135px}.product-card h3{font-size:14px}.price{font-size:16px}}
+
+@media(max-width:600px){
+.hero h1{font-size:25px}
+main{padding:24px 4%}
+.products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product-card{padding:10px}
+.product-image{height:135px}
+.product-card h3{font-size:14px}
+.price{font-size:16px}
+}
 </style>
 </head>
+
 <body>
-<header><div class="logo">Orderk</div><div class="header-text">أوردرِك | تسوق من مكان واحد</div></header>
+
+<header>
+<div class="logo">Orderk</div>
+<div class="header-text">أوردرِك | تسوق من مكان واحد</div>
+</header>
+
 <section class="hero">
 <h1>كل اللي محتاجه في مكان واحد 🛍️</h1>
 <p>اكتشف المنتجات والأقسام المختلفة في جميع أنحاء مصر</p>
 <input type="search" class="search-box" id="search" placeholder="ابحث عن منتج...">
 </section>
+
 <main>
+
 <h2 class="section-title">أقسام المتجر</h2>
+
 <div class="categories">
 <button class="category-btn active" data-category="all">الكل</button>
 <button class="category-btn" data-category="electronics">📱 إلكترونيات</button>
@@ -57,71 +78,172 @@ footer .logo{margin-bottom:10px}
 <button class="category-btn" data-category="daily">🛒 مستلزمات يومية</button>
 <button class="category-btn" data-category="food">🍔 أطعمة</button>
 </div>
+
 <h2 class="section-title">منتجات Orderk</h2>
 <div class="counter" id="counter"></div>
 <div class="products-grid" id="products"></div>
+
 </main>
-<footer><div class="logo">Orderk</div><p>تسوق أسهل في جميع أنحاء مصر ❤️</p><p style="margin-top:10px;font-size:12px;color:#cbd5e1">الأسعار والتوفر تجريبيان وقد يتغيران لدى المتاجر الأصلية.</p></footer>
+
+<footer>
+<div class="logo">Orderk</div>
+<p>تسوق أسهل في جميع أنحاء مصر ❤️</p>
+<p style="margin-top:10px;font-size:12px;color:#cbd5e1">
+الأسعار والتوفر تجريبيان وقد يتغيران لدى المتاجر الأصلية.
+</p>
+</footer>
+
 <script>
+
 const products = [
-{ id: 1, name: 'Samsung Galaxy A16 128GB', category: 'electronics', price: 12990, icon: '📱', store: 'Jumia Egypt', available: true, image: 'images/product-01.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Samsung+Galaxy+A16+128GB' },
-{ id: 2, name: 'LC Waikiki Sweatshirt', category: 'fashion', price: 1079, icon: '👕', store: 'LC Waikiki Marketplace', available: true, image: 'images/product-02.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=LC+Waikiki+Sweatshirt' },
-{ id: 3, name: 'Fresh Electric Kettle 1.7L', category: 'home', price: 739, icon: '🫖', store: 'Jumia Egypt', available: true, image: 'images/product-03.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Fresh+Electric+Kettle+1.7L' },
-{ id: 4, name: "L'Oreal Elvive Conditioner", category: 'beauty', price: 119, icon: '🧴', store: 'Jumia Egypt', available: true, image: 'images/product-04.jpg', productUrl: "https://www.jumia.com.eg/catalog/?q=L'Oreal+Elvive+Conditioner" },
-{ id: 5, name: 'Bahi Laundry Powder 8kg + 1kg', category: 'daily', price: 429, icon: '🧺', store: 'Jumia Egypt', available: false, image: 'images/product-05.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Bahi+Laundry+Powder+8kg+++1kg' },
-{ id: 6, name: 'Wireless Bluetooth Headphones', category: 'electronics', price: 899, icon: '🎧', store: 'Jumia Egypt', available: true, image: 'images/product-06.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Wireless+Bluetooth+Headphones' },
-{ id: 7, name: 'Smart Watch', category: 'electronics', price: 1250, icon: '⌚', store: 'Jumia Egypt', available: true, image: 'images/product-07.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Smart+Watch' },
-{ id: 8, name: 'Digital Camera', category: 'electronics', price: 4500, icon: '📷', store: 'Jumia Egypt', available: true, image: 'images/product-08.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Digital+Camera' },
-{ id: 9, name: 'Gaming Controller', category: 'electronics', price: 950, icon: '🎮', store: 'Jumia Egypt', available: true, image: 'images/product-09.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Gaming+Controller' },
-{ id: 10, name: 'Classic Sneakers', category: 'fashion', price: 1100, icon: '👟', store: 'Jumia Egypt', available: true, image: 'images/product-10.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Classic+Sneakers' },
-{ id: 11, name: 'Leather Backpack', category: 'fashion', price: 850, icon: '🎒', store: 'Jumia Egypt', available: true, image: 'images/product-11.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Leather+Backpack' },
-{ id: 12, name: "Men's Casual T-Shirt", category: 'fashion', price: 350, icon: '👕', store: 'Jumia Egypt', available: true, image: 'images/product-12.jpg', productUrl: "https://www.jumia.com.eg/catalog/?q=Men's+Casual+T-Shirt" },
-{ id: 13, name: "Men's Wrist Watch", category: 'fashion', price: 700, icon: '⌚', store: 'Jumia Egypt', available: true, image: 'images/product-13.jpg', productUrl: "https://www.jumia.com.eg/catalog/?q=Men's+Wrist+Watch" },
-{ id: 14, name: 'Modern Coffee Maker', category: 'home', price: 1850, icon: '☕', store: 'Jumia Egypt', available: true, image: 'images/product-14.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Modern+Coffee+Maker' },
-{ id: 15, name: 'Modern Table Lamp', category: 'home', price: 550, icon: '💡', store: 'Jumia Egypt', available: true, image: 'images/product-15.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Modern+Table+Lamp' },
-{ id: 16, name: 'Kitchen Blender', category: 'home', price: 1450, icon: '🥤', store: 'Jumia Egypt', available: true, image: 'images/product-16.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Kitchen+Blender' },
-{ id: 17, name: 'Luxury Perfume', category: 'beauty', price: 650, icon: '🌸', store: 'Jumia Egypt', available: true, image: 'images/product-17.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Luxury+Perfume' },
-{ id: 18, name: 'Skincare Products', category: 'beauty', price: 450, icon: '🧴', store: 'Jumia Egypt', available: true, image: 'images/product-18.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Skincare+Products' },
-{ id: 19, name: 'Fresh Coffee Beans', category: 'food', price: 220, icon: '☕', store: 'Jumia Egypt', available: true, image: 'images/product-19.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Fresh+Coffee+Beans' },
-{ id: 20, name: 'Healthy Breakfast', category: 'food', price: 180, icon: '🥣', store: 'Jumia Egypt', available: true, image: 'images/product-20.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Healthy+Breakfast' },
-{ id: 21, name: 'Fresh Fruits Basket', category: 'food', price: 160, icon: '🍎', store: 'Jumia Egypt', available: true, image: 'images/product-21.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Fresh+Fruits+Basket' },
-{ id: 22, name: 'Chocolate Collection', category: 'food', price: 250, icon: '🍫', store: 'Jumia Egypt', available: true, image: 'images/product-22.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Chocolate+Collection' },
-{ id: 23, name: 'Kitchen Essentials', category: 'home', price: 390, icon: '🍽️', store: 'Jumia Egypt', available: true, image: 'images/product-23.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Kitchen+Essentials' },
-{ id: 24, name: "Women's Handbag", category: 'fashion', price: 790, icon: '👜', store: 'Jumia Egypt', available: true, image: 'images/product-24.jpg', productUrl: "https://www.jumia.com.eg/catalog/?q=Women's+Handbag" },
-{ id: 25, name: 'Wireless Earbuds', category: 'electronics', price: 699, icon: '🎵', store: 'Jumia Egypt', available: true, image: 'images/product-25.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Wireless+Earbuds' }
+
+{ id: 1, name: 'Samsung Galaxy A16 128GB', category: 'electronics', price: 12990, icon: '📱', store: 'Jumia Egypt', available: true, image: 'product-01.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Samsung+Galaxy+A16+128GB' },
+
+{ id: 2, name: 'LC Waikiki Sweatshirt', category: 'fashion', price: 1079, icon: '👕', store: 'LC Waikiki Marketplace', available: true, image: 'product-02.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=LC+Waikiki+Sweatshirt' },
+
+{ id: 3, name: 'Fresh Electric Kettle 1.7L', category: 'home', price: 739, icon: '🫖', store: 'Jumia Egypt', available: true, image: 'product-03.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Fresh+Electric+Kettle+1.7L' },
+
+{ id: 4, name: "L'Oreal Elvive Conditioner", category: 'beauty', price: 119, icon: '🧴', store: 'Jumia Egypt', available: true, image: 'product-04.jpg', productUrl: "https://www.jumia.com.eg/catalog/?q=L'Oreal+Elvive+Conditioner" },
+
+{ id: 5, name: 'Bahi Laundry Powder 8kg + 1kg', category: 'daily', price: 429, icon: '🧺', store: 'Jumia Egypt', available: false, image: 'product-05.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Bahi+Laundry+Powder+8kg+++1kg' },
+
+{ id: 6, name: 'Wireless Bluetooth Headphones', category: 'electronics', price: 899, icon: '🎧', store: 'Jumia Egypt', available: true, image: 'product-06.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Wireless+Bluetooth+Headphones' },
+
+{ id: 7, name: 'Smart Watch', category: 'electronics', price: 1250, icon: '⌚', store: 'Jumia Egypt', available: true, image: 'product-07.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Smart+Watch' },
+
+{ id: 8, name: 'Digital Camera', category: 'electronics', price: 4500, icon: '📷', store: 'Jumia Egypt', available: true, image: 'product-08.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Digital+Camera' },
+
+{ id: 9, name: 'Gaming Controller', category: 'electronics', price: 950, icon: '🎮', store: 'Jumia Egypt', available: true, image: 'product-09.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Gaming+Controller' },
+
+{ id: 10, name: 'Classic Sneakers', category: 'fashion', price: 1100, icon: '👟', store: 'Jumia Egypt', available: true, image: 'product-10.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Classic+Sneakers' },
+
+{ id: 11, name: 'Leather Backpack', category: 'fashion', price: 850, icon: '🎒', store: 'Jumia Egypt', available: true, image: 'product-11.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Leather+Backpack' },
+
+{ id: 12, name: "Men's Casual T-Shirt", category: 'fashion', price: 350, icon: '👕', store: 'Jumia Egypt', available: true, image: 'product-12.jpg', productUrl: "https://www.jumia.com.eg/catalog/?q=Men's+Casual+T-Shirt" },
+
+{ id: 13, name: "Men's Wrist Watch", category: 'fashion', price: 700, icon: '⌚', store: 'Jumia Egypt', available: true, image: 'product-13.jpg', productUrl: "https://www.jumia.com.eg/catalog/?q=Men's+Wrist+Watch" },
+
+{ id: 14, name: 'Modern Coffee Maker', category: 'home', price: 1850, icon: '☕', store: 'Jumia Egypt', available: true, image: 'product-14.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Modern+Coffee+Maker' },
+
+{ id: 15, name: 'Modern Table Lamp', category: 'home', price: 550, icon: '💡', store: 'Jumia Egypt', available: true, image: 'product-15.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Modern+Table+Lamp' },
+
+{ id: 16, name: 'Kitchen Blender', category: 'home', price: 1450, icon: '🥤', store: 'Jumia Egypt', available: true, image: 'product-16.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Kitchen+Blender' },
+
+{ id: 17, name: 'Luxury Perfume', category: 'beauty', price: 650, icon: '🌸', store: 'Jumia Egypt', available: true, image: 'product-17.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Luxury+Perfume' },
+
+{ id: 18, name: 'Skincare Products', category: 'beauty', price: 450, icon: '🧴', store: 'Jumia Egypt', available: true, image: 'product-18.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Skincare+Products' },
+
+{ id: 19, name: 'Fresh Coffee Beans', category: 'food', price: 220, icon: '☕', store: 'Jumia Egypt', available: true, image: 'product-19.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Fresh+Coffee+Beans' },
+
+{ id: 20, name: 'Healthy Breakfast', category: 'food', price: 180, icon: '🥣', store: 'Jumia Egypt', available: true, image: 'product-20.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Healthy+Breakfast' },
+
+{ id: 21, name: 'Fresh Fruits Basket', category: 'food', price: 160, icon: '🍎', store: 'Jumia Egypt', available: true, image: 'product-21.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Fresh+Fruits+Basket' },
+
+{ id: 22, name: 'Chocolate Collection', category: 'food', price: 250, icon: '🍫', store: 'Jumia Egypt', available: true, image: 'product-22.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Chocolate+Collection' },
+
+{ id: 23, name: 'Kitchen Essentials', category: 'home', price: 390, icon: '🍽️', store: 'Jumia Egypt', available: true, image: 'product-23.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Kitchen+Essentials' },
+
+{ id: 24, name: "Women's Handbag", category: 'fashion', price: 790, icon: '👜', store: 'Jumia Egypt', available: true, image: 'product-24.jpg', productUrl: "https://www.jumia.com.eg/catalog/?q=Women's+Handbag" },
+
+{ id: 25, name: 'Wireless Earbuds', category: 'electronics', price: 699, icon: '🎵', store: 'Jumia Egypt', available: true, image: 'product-25.jpg', productUrl: 'https://www.jumia.com.eg/catalog/?q=Wireless+Earbuds' }
+
 ];
-const searchInput=document.getElementById("search");
-const productsContainer=document.getElementById("products");
-const counter=document.getElementById("counter");
-let selectedCategory="all";
-function renderProducts(){
- const term=searchInput.value.trim().toLowerCase();
- const filtered=products.filter(p=>{
-  const categoryOK=selectedCategory==="all"||p.category===selectedCategory;
-  const searchOK=p.name.toLowerCase().includes(term)||p.store.toLowerCase().includes(term);
-  return categoryOK&&searchOK;
- });
- counter.textContent="عدد المنتجات: "+filtered.length+" من "+products.length;
- if(!filtered.length){
-  productsContainer.innerHTML='<div class="empty"><h3>لم يتم العثور على منتجات</h3><p>جرب البحث بكلمات أخرى.</p></div>';
-  return;
- }
- productsContainer.innerHTML=filtered.map(p=>`
-  <article class="product-card">
-   <div class="product-image"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.outerHTML='<span style=&quot;font-size:55px&quot;>${p.icon}</span>'"></div>
-   <h3>${p.name}</h3>
-   <p class="store">المتجر الأصلي: ${p.store}</p>
-   <div class="price">${p.price.toLocaleString("en-US")} جنيه</div>
-   <p class="availability ${p.available?'available':'unavailable'}">${p.available?'متوفر حسب البيانات المسجلة':'غير متوفر حسب البيانات المسجلة'}</p>
-   <a class="product-link" href="${p.productUrl}" target="_blank" rel="noopener noreferrer">زيارة المتجر الأصلي ↗</a>
-  </article>`).join("");
+
+const searchInput = document.getElementById("search");
+const productsContainer = document.getElementById("products");
+const counter = document.getElementById("counter");
+
+let selectedCategory = "all";
+
+function renderProducts() {
+
+const term = searchInput.value.trim().toLowerCase();
+
+const filtered = products.filter(p => {
+
+const categoryOK =
+selectedCategory === "all" || p.category === selectedCategory;
+
+const searchOK =
+p.name.toLowerCase().includes(term) ||
+p.store.toLowerCase().includes(term);
+
+return categoryOK && searchOK;
+
+});
+
+counter.textContent =
+"عدد المنتجات: " + filtered.length + " من " + products.length;
+
+if (!filtered.length) {
+
+productsContainer.innerHTML =
+'<div class="empty"><h3>لم يتم العثور على منتجات</h3><p>جرب البحث بكلمات أخرى.</p></div>';
+
+return;
+
 }
-searchInput.addEventListener("input",renderProducts);
-document.querySelectorAll(".category-btn").forEach(btn=>btn.addEventListener("click",()=>{
- document.querySelector(".category-btn.active")?.classList.remove("active");
- btn.classList.add("active");selectedCategory=btn.dataset.category;renderProducts();
-}));
+
+productsContainer.innerHTML = filtered.map(p => `
+
+<article class="product-card">
+
+<div class="product-image">
+
+<img
+src="${p.image}"
+alt="${p.name}"
+loading="lazy"
+onerror="this.outerHTML='<span style=&quot;font-size:55px&quot;>${p.icon}</span>'">
+
+</div>
+
+<h3>${p.name}</h3>
+
+<p class="store">المتجر الأصلي: ${p.store}</p>
+
+<div class="price">
+${p.price.toLocaleString("en-US")} جنيه
+</div>
+
+<p class="availability ${p.available ? 'available' : 'unavailable'}">
+${p.available ? 'متوفر حسب البيانات المسجلة' : 'غير متوفر حسب البيانات المسجلة'}
+</p>
+
+<a class="product-link"
+href="${p.productUrl}"
+target="_blank"
+rel="noopener noreferrer">
+زيارة المتجر الأصلي ↗
+</a>
+
+</article>
+
+`).join("");
+
+}
+
+searchInput.addEventListener("input", renderProducts);
+
+document.querySelectorAll(".category-btn").forEach(btn => {
+
+btn.addEventListener("click", () => {
+
+document.querySelector(".category-btn.active")?.classList.remove("active");
+
+btn.classList.add("active");
+
+selectedCategory = btn.dataset.category;
+
 renderProducts();
+
+});
+
+});
+
+renderProducts();
+
 </script>
+
 </body>
 </html>
