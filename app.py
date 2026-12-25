@@ -126,8 +126,29 @@ def cart():
             products.append({"product": product, "qty": qty, "subtotal": subtotal})
     return render_template("cart.html", items=products, total=total)
 
+
 @app.post("/cart/add/<int:product_id>")
 def add_to_cart(product_id):
+    product = Product.query.get_or_404(product_id)
+
+    if product.stock <= 0:
+        flash("عذراً، هذا المنتج غير متوفر حالياً.")
+        return redirect(request.referrer or url_for("index"))
+
+    cart_data = session.get("cart", {})
+    key = str(product.id)
+
+    current_qty = int(cart_data.get(key, 0))
+
+    if current_qty >= product.stock:
+        flash("وصلت للحد الأقصى من الكمية المتاحة.")
+    else:
+        cart_data[key] = current_qty + 1
+        session["cart"] = cart_data
+        flash("تمت إضافة المنتج إلى السلة بنجاح.")
+
+    return redirect(request.referrer or url_for("index"))
+
     product = Product.query.get_or_404(product_id)
     cart_data = session.get("cart", {})
     key = str(product.id)
