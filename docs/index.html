@@ -67,7 +67,65 @@ footer{background:#172554;color:white;text-align:center;padding:25px;margin-top:
 </footer>
 
 <script>
-const products = [];
+
+const products = [
+  {
+    id: 1,
+    name: "Samsung Galaxy A16 128GB",
+    category: "electronics",
+    price: 12990,
+    store: "Jumia Egypt",
+    icon: "📱",
+    productUrl: "https://www.jumia.com.eg/ar/samsung-galaxy-a16-6.7-inch-4gb128gb-dual-sim-4g-black-135144140.html",
+    updatedAt: "2026-12-25",
+    available: true
+  },
+  {
+    id: 2,
+    name: "LC Waikiki Crew Neck Sweatshirt",
+    category: "fashion",
+    price: 1079,
+    store: "LC Waikiki Marketplace",
+    icon: "👕",
+    productUrl: "https://www.jumia.com.eg/lc-waikiki-crew-neck-mens-sweatshirt-134242080.html",
+    updatedAt: "2026-12-25",
+    available: true
+  },
+  {
+    id: 3,
+    name: "Fresh Electric Kettle 1.7L",
+    category: "home",
+    price: 739,
+    store: "Jumia Egypt",
+    icon: "🫖",
+    productUrl: "https://www.jumia.com.eg/ar/fresh-egk-17000-electric-glass-kettle-1.7-liter-transparent-and-black-2200watt-130320744.html",
+    updatedAt: "2026-12-25",
+    available: true
+  },
+  {
+    id: 4,
+    name: "L'Oreal Elvive Conditioner 200ml",
+    category: "beauty",
+    price: 119,
+    store: "Jumia Egypt",
+    icon: "🧴",
+    productUrl: "https://www.jumia.com.eg/ar/elvive-hyaluron-moisture-72h-moisture-sealing-conditioner-200ml-loreal-mpg1152576.html",
+    updatedAt: "2026-12-25",
+    available: true
+  },
+  {
+    id: 5,
+    name: "Bahi Laundry Powder 8kg + 1kg",
+    category: "food",
+    price: 429,
+    store: "Jumia Egypt",
+    icon: "🧺",
+    productUrl: "https://www.jumia.com.eg/ar/bahi-bahi-detergent-powder-lavander-8-kg-1-kg-ls-53880379.html",
+    updatedAt: "2026-12-25",
+    available: false
+  }
+];
+
 const search = document.getElementById("search");
 const container = document.getElementById("products");
 let selected = "all";
@@ -81,6 +139,17 @@ function render(){
 
   container.innerHTML = filtered.length
     ? filtered.map(p => `
+  <article class="card">
+    <div class="emoji">${p.icon}</div>
+    <h3>${p.name}</h3>
+    <p>المتجر: ${p.store}</p>
+    <strong>${p.price.toLocaleString("en-US")} جنيه</strong>
+    <p>${p.available ? "متوفر" : "غير متوفر حاليًا"}</p>
+    <a href="${p.productUrl}" target="_blank" rel="noopener">
+      عرض المنتج في المتجر
+    </a>
+  </article>
+`).join("")
       <article class="card">
         <div class="emoji">${p.icon || "🛍️"}</div>
         <h3>${p.name}</h3>
